@@ -31,7 +31,7 @@ export default function NavBar() {
             <Link
               key={link.to}
               to={link.to}
-              className="text-blue-500 hover:text-blue-800"
+              className="text-theme-base hover:text-blue-800"
             >
               {link.label}
             </Link>
@@ -44,7 +44,7 @@ export default function NavBar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden text-amber-900"
+                className="md:hidden text-theme-base"
               />
             }
           >
@@ -57,7 +57,7 @@ export default function NavBar() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="text-lg text-amber-900"
+                  className="text-lg text-theme-base"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
