@@ -8,11 +8,12 @@ import {
   SheetTrigger,
   SheetTitle
 } from '@/components/ui/sheet'
-import logo from '@/assets/logo_web.webp'
 
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Shop', to: '/products' },
+  { label: 'Events', to: '/events' },
+  { label: 'Special Order', to: '/special-order' },
   { label: 'About', to: '/about' }
 ]
 
@@ -20,18 +21,14 @@ export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <nav className="absolute top-0 left-0 right-0 z-10 px-6 py-4">
-      <div className="flex items-center justify-between">
-        <Link to="/">
-          <img src={logo} alt="Home Sweet Treats" width={150} />
-        </Link>
-
+    <nav className="bg-main px-6 py-4 flex justify-end md:justify-center">
+      <div className="items-center justify-between">
         <div className="hidden md:flex gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="text-theme-base hover:text-blue-800"
+              className="text-white hover:text-blue-800"
             >
               {link.label}
             </Link>
@@ -44,7 +41,7 @@ export default function NavBar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden text-theme-base"
+                className="md:hidden text-white"
               />
             }
           >
@@ -57,7 +54,7 @@ export default function NavBar() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="text-lg text-theme-base"
+                  className="text-lg text-white-500"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}

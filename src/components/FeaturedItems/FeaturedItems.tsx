@@ -1,4 +1,5 @@
 import { useProducts } from '@/graphql/hooks/useProducts'
+import ProductCard from '../ProductCard'
 
 export default function FeaturedProducts() {
   const { products, loading, error } = useProducts()
@@ -7,24 +8,13 @@ export default function FeaturedProducts() {
   if (error) return <div>Error: {error}</div>
 
   return (
-    <section className="px-6 py-16 bg-white">
-      <h2 className="text-3xl font-bold text-amber-900 mb-8 text-center">
+    <section className="px-6 py-16 bg-[radial-gradient(ellipse_1500px_900px_at_center,_#d854d1,_#722c6f)]">
+      <h2 className="text-3xl font-bold font-castoro text-theme-base mb-8 text-center">
         Top Picks
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-6xl mx-auto">
         {products.map((product) => (
-          <div
-            key={product.id}
-            className="flex flex-col items-center text-center"
-          >
-            <img
-              src={product.imageUrl}
-              alt={product.imageAlt}
-              className="w-full aspect-square object-cover rounded"
-            />
-            <p className="mt-2 font-medium text-amber-900">{product.title}</p>
-            <p className="text-amber-700">{product.price}</p>
-          </div>
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </section>
