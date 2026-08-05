@@ -11,11 +11,11 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Card className="bg-theme-card overflow-hidden rounded-2xl shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-1 py-0 gap-0">
-      <div className="aspect-square overflow-hidden">
+      <div className="overflow-hidden">
         <img
           src={product.imageUrl}
           alt={product.imageAlt}
-          className={`h-full p-4 w-full object-cover transition-transform duration-300 hover:scale-120 ${
+          className={`h-full w-full object-cover transition-transform duration-300 hover:scale-120 ${
             product.isSoldOut ? 'grayscale' : ''
           }`}
         />

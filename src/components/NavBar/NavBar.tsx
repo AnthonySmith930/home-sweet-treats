@@ -21,7 +21,7 @@ export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <nav className="bg-main px-6 py-4 flex justify-end md:justify-center">
+    <nav className="bg-theme-nav px-6 py-4 flex justify-end md:justify-center">
       <div className="items-center justify-between">
         <div className="hidden md:flex gap-8">
           {navLinks.map((link) => (

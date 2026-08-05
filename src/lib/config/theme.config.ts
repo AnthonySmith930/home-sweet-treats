@@ -5,7 +5,8 @@ export const CURRENT_THEME: Theme = 'default'
 export const THEME_PALETTES: Record<Theme, Record<string, string>> = {
   default: {
     // Backgrounds/Surfaces
-    '--bg-main': '#f932c7',
+    '--bg-main': '#fecaf5',
+    '--bg-nav': '#f932c7',
     '--bg-card': '#f76af7',
     '--bg-footer': '#f76af7',
 

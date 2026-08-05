@@ -51,6 +51,7 @@
 
   /* My custom variables */
   --color-theme-bg: var(--bg-main);
+  --color-theme-nav: var(--bg-nav);
   --color-theme-bg-footer: var(--bg-footer);
   --color-theme-card: var(--bg-card);
   --color-theme-heading: var(--text-heading);
