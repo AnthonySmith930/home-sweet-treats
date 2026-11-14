@@ -7,8 +7,9 @@ type ProductDetailNode = NonNullable<GetProductByHandleQuery['productByHandle']>
 export function mapProductDetail(node: ProductDetailNode): ProductDetail {
   const images = node.images.edges.map(({ node: imageNode }) => ({
     url: imageNode.url,
-    alt: imageNode.altText ?? node.title
+    alt: imageNode.altText ?? node.title,
   }))
+  const variant = node.variants.edges[0]?.node
 
   return {
     id: node.id,
@@ -20,6 +21,7 @@ export function mapProductDetail(node: ProductDetailNode): ProductDetail {
       node.priceRange.minVariantPrice.currencyCode
     ),
     isSoldOut: !node.availableForSale,
-    images
+    images,
+    variantId: variant?.id ?? '',
   }
 }

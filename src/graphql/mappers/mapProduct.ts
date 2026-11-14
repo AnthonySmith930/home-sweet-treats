@@ -5,6 +5,8 @@ import type { GetProductsQuery } from '@/graphql/generated/graphql'
 type ProductNode = GetProductsQuery['products']['edges'][number]['node']
 
 export function mapProduct(node: ProductNode): Product {
+  const variant = node.variants.edges[0]?.node
+
   return {
     id: node.id,
     title: node.title,
@@ -17,5 +19,6 @@ export function mapProduct(node: ProductNode): Product {
       node.priceRange.minVariantPrice.currencyCode
     ),
     isSoldOut: !node.availableForSale,
+    variantId: variant?.id ?? '',
   }
 }

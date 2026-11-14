@@ -23,6 +23,14 @@ export const getProductByHandleQuery = graphql(`
       }
       availableForSale
       totalInventory
+      variants(first: 1) {
+        edges {
+          node {
+            id
+            availableForSale
+          }
+        }
+      }
     }
   }
 `)

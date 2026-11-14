@@ -1,10 +1,12 @@
 import { useParams } from 'react-router-dom'
 import { useProductByHandle } from '@/graphql/hooks/useProductByHandle'
 import { Astroid, CircleSmall } from 'lucide-react'
+import { useCart } from '@/graphql/hooks/useCart'
 
 export default function ProductDetailPage() {
   const { handle } = useParams<{ handle: string }>()
   const { product, loading, error } = useProductByHandle(handle ?? '')
+  const { cart, addItem } = useCart()
 
   if (loading) return <div>Loading...</div>
   if (error) return <div>Error: {error}</div>
@@ -50,7 +52,10 @@ export default function ProductDetailPage() {
         <h2 className="font-medium font-castoro text-base mb-2">Ingredients</h2>
         <ul className="space-y-2">
           {ingredients.map((ingredient) => (
-            <li key={ingredient} className="flex font-castoro items-center gap-2">
+            <li
+              key={ingredient}
+              className="flex font-castoro items-center gap-2"
+            >
               <Astroid size={14} className="text-blue-500 shrink-0" />
               <span className="text-sm text-base">{ingredient}</span>
             </li>
@@ -84,6 +89,13 @@ export default function ProductDetailPage() {
 
         <div className="flex flex-col justify-center items-center">
           <Gallery />
+          <button
+            onClick={() => addItem(product.variantId)}
+            className="bg-amber-700 text-white px-4 py-2 rounded"
+          >
+            Test Add to Cart
+          </button>
+          <pre className="text-xs mt-4">{JSON.stringify(cart, null, 2)}</pre>
         </div>
 
         <aside className="hidden lg:block w-72 bg-white/70 border border-blue-200 rounded-lg p-6 h-fit justify-self-center self-center">

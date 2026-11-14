@@ -7,6 +7,7 @@ export interface Product {
   imageAlt?: string
   price: string
   isSoldOut: boolean
+  variantId: string
 }
 
 export interface ProductImage {
@@ -22,4 +23,5 @@ export interface ProductDetail {
   price: string
   isSoldOut: boolean
   images: ProductImage[]
+  variantId: string
 }
